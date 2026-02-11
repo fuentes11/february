@@ -3,135 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¿Quieres ser mi San Valentín? 💖</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+<title>¿Quieres ser mi Valentín? 💖</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Quicksand', sans-serif;
-}
-
 body{
+    margin:0;
     height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    background:linear-gradient(135deg,#ff9a9e,#fecfef,#f6d365);
+
+    /* NUEVO fondo animado */
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+    background-size:400% 400%;
+    animation:gradientMove 10s ease infinite;
+
+    font-family: 'Segoe UI', cursive;
+    overflow:hidden;
 }
 
-.card{
-    background:white;
-    padding:50px;
-    border-radius:30px;
+/* Animación del gradiente */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
     text-align:center;
-    box-shadow:0 20px 60px rgba(0,0,0,0.15);
-    width:400px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
     position:relative;
 }
 
 h1{
-    color:#ff4b6e;
-    margin-bottom:40px;
+    color:#ff4b5c;
+    font-size:2.5em;
 }
 
 .buttons{
-    display:flex;
-    justify-content:center;
-    gap:20px;
+    margin-top:30px;
     position:relative;
-    height:70px;
 }
 
 button{
-    padding:15px 35px;
+    padding:15px 30px;
     font-size:18px;
     border:none;
     border-radius:50px;
     cursor:pointer;
-    transition:all 0.3s ease;
-}
-
-#yes{
-    background:#ff4b6e;
-    color:white;
-    box-shadow:0 8px 20px rgba(255,75,110,0.3);
-}
-
-#yes:hover{
-    transform:scale(1.1);
-}
-
-#no{
-    background:#f1f1f1;
-    color:#ff4b6e;
+    transition:0.3s;
     position:absolute;
 }
 
-.message{
-    margin-top:30px;
-    font-size:1.4em;
-    color:#ff4b6e;
-    display:none;
-    animation:pop 0.6s ease forwards;
+#yes{
+    background:#ff4b5c;
+    color:white;
+    left:50%;
+    transform:translateX(-120%);
 }
 
-@keyframes pop{
-    0%{transform:scale(0.5); opacity:0;}
-    100%{transform:scale(1); opacity:1;}
+#no{
+    background:#555;
+    color:white;
+    left:50%;
+    transform:translateX(20%);
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+.message{
+    font-size:2em;
+    color:#ff4b5c;
+    display:none;
+    margin-top:20px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-    <h1>¿Quieres ser mi San Valentín? 💖</h1>
-
-    <div class="buttons" id="buttons">
+<div class="container">
+    <h1>¿Quieres ser mi Valentín? 💖</h1>
+    <div class="buttons">
         <button id="yes">Sí 💕</button>
-        <button id="no">No 😅</button>
+        <button id="no">No 😢</button>
     </div>
-
-    <div class="message" id="message">
-        Sabía que dirías que sí 🥰✨
-    </div>
+    <div class="message" id="message">¡Sabía que dirías que sí Estrellita! 🥰💘</div>
 </div>
 
 <script>
 let yesBtn = document.getElementById("yes");
 let noBtn = document.getElementById("no");
 let message = document.getElementById("message");
-let container = document.getElementById("buttons");
-
-let scale = 1;
-
-// Posición inicial del botón NO
-noBtn.style.left = "150px";
-noBtn.style.top = "0px";
+let size = 18;
 
 yesBtn.addEventListener("click", function(){
     message.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
 });
 
 noBtn.addEventListener("mouseover", function(){
-
-    let maxX = container.clientWidth - noBtn.offsetWidth;
-    let maxY = container.clientHeight - noBtn.offsetHeight;
-
-    let randomX = Math.random() * maxX;
-    let randomY = Math.random() * maxY;
-
-    noBtn.style.left = randomX + "px";
-    noBtn.style.top = randomY + "px";
-
-    // agrandar botón sí suavemente
-    scale += 0.1;
-    yesBtn.style.transform = `scale(${scale})`;
+    let randomX = Math.floor(Math.random() * 300) - 150;
+    let randomY = Math.floor(Math.random() * 200) - 100;
+    noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    
+    size += 5;
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (size) + "px " + (size*2) + "px";
 });
+
+// corazones flotando
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart, 300);
 </script>
 
 </body>
